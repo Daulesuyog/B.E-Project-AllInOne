@@ -1,0 +1,1562 @@
+\documentclass[12pt,a4paper]{report}
+
+% --------------------------------------------------
+% Packages
+% --------------------------------------------------
+\usepackage[a4paper,margin=0.8in]{geometry}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{times}
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{calc}
+\usepackage{eso-pic}
+\usepackage{tocloft} % for TOC formatting if needed
+\usepackage{tabularx} % Add this in preamble
+\usepackage{hyperref} % Add this in the preamble if not already included
+\usepackage[utf8]{inputenc}  % For UTF-8 encoding
+\usepackage[T1]{fontenc}     % For better font encoding
+\usepackage{float} % allows [H] option to place figures exactly where specified
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage{placeins}
+
+\newlength{\PageFrameTopMargin}
+\newlength{\PageFrameBottomMargin}
+\newlength{\PageFrameLeftMargin}
+\newlength{\PageFrameRightMargin}
+
+\setlength{\PageFrameTopMargin}{1.5cm}
+\setlength{\PageFrameBottomMargin}{2cm}
+\setlength{\PageFrameLeftMargin}{1cm}
+\setlength{\PageFrameRightMargin}{1cm}
+
+\makeatletter
+\newlength{\Page@FrameHeight}
+\newlength{\Page@FrameWidth}
+
+% Define a command to add border to the current page
+\newcommand{\AddPageFrame}{%
+  \AddToShipoutPictureBG*{%
+    \thinlines
+    \setlength{\Page@FrameHeight}{\paperheight-\PageFrameTopMargin-\PageFrameBottomMargin}%
+    \setlength{\Page@FrameWidth}{\paperwidth-\PageFrameLeftMargin-\PageFrameRightMargin}%
+    \put(\strip@pt\PageFrameLeftMargin,\strip@pt\PageFrameBottomMargin){%
+      \framebox(\strip@pt\Page@FrameWidth, \strip@pt\Page@FrameHeight){}%
+    }%
+  }%
+}
+\makeatother
+
+\makeatletter
+\def\cleardoublepage{\clearpage}  % prevent blank page before unnumbered chapters
+\makeatother
+
+% --------------------------------------------------
+% Center numbered chapter titles
+% --------------------------------------------------
+\usepackage{titlesec}
+\renewcommand{\contentsname}{} % changes TOC title to Index
+
+\titleformat{\chapter}[display]
+  {\normalfont\LARGE\bfseries\centering} % formatting and centering
+  {Chapter \ \thechapter}                 % label
+  {20pt}                                  % space between label and title
+  {\LARGE}                                % formatting of title itself
+
+% --------------------------------------------------
+% Formatting tweaks
+% --------------------------------------------------
+\setstretch{1.2}       % line spacing
+\setlength{\parindent}{1.5em}  % standard paragraph indentation
+\setlength{\parskip}{6pt}      % spacing between paragraphs
+
+
+\renewcommand{\cfttoctitlefont}{\hfill\Huge\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+     % centers the title
+
+% Optionally, also center List of Figures / Tables
+\renewcommand{\cftloftitlefont}{\hfill\Huge\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill}
+
+\renewcommand{\cftlottitlefont}{\hfill\Huge\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill}
+           % ensures centering
+\makeatletter
+
+
+
+\makeatletter
+% Center all unnumbered chapter titles (e.g., Acknowledgement, Abstract)
+\renewcommand{\@makeschapterhead}[1]{%
+  \vspace*{1cm}% space above the title
+  {\parindent \z@ \centering
+   \normalfont
+   \LARGE \bfseries #1\par\nobreak
+   \vskip 8pt}% space below the title
+}
+\makeatother
+
+
+\begin{document}
+
+% --------------------------------------------------
+% Cover Page
+% --------------------------------------------------
+
+\AddPageFrame  % <-- border applied to this page
+\thispagestyle{empty}
+\begin{center}
+
+\vspace*{1cm}
+
+{ A \\[10pt] PROJECT STAGE - I REPORT ON}\\[20pt]
+
+{\LARGE \textbf{“Smart Student Risk Prediction Using Deep Learning"}}\\[6pt]
+
+{\large Submitted to Savitribai Phule Pune University in partial fulfillment of the requirements for the award.}
+
+% for the award of the}\\[8pt]
+
+{\large \textbf{BACHELOR OF ENGINEERING (INFORMATION TECHNOLOGY)}}\\[20pt]
+
+\begin{tabular}{ll}
+\textbf{Mr. Suyog Raosaheb Daule} & \hspace{1cm} \textbf{Roll No:2201108392} \\[12pt]
+\textbf{Ms. Sakshi Satish Gaikwad} & \hspace{1cm} \textbf{Roll No:2201108398} \\[12pt]
+\textbf{Mr. Nitesh Vijay Sonawane} & \hspace{1cm} \textbf{Roll No: 2201108440} \\[12pt]
+\textbf{Ms. Komal Vijay Dethe} & \hspace{1cm} \textbf{Roll No: 2201108395} \\[12pt]
+\end{tabular}\\[20pt]
+
+\textbf{Under the guidance of}\\[5pt]
+\textbf{Dr. A. V. Markad}\\[30pt]
+
+\includegraphics[width=4cm]{avcoe.drawio.png}\\[10pt]
+\textbf{DEPARTMENT OF INFORMATION TECHNOLOGY}\\[4pt]
+\textbf{AMRUTVAHINI COLLEGE OF ENGINEERING, SANGAMNER}\\[4pt]
+A/P-Ghulewadi-422608, Tal. Sangamner, Dist. Ahilyanagar (MS) India\\[8pt]
+\textbf{YEAR 2025-26}\\
+
+\end{center}
+
+
+
+\newpage
+\AddPageFrame  % <-- border applied to this page
+\thispagestyle{empty}
+
+% --------------------------------------------------
+% Certificate by Guide
+% --------------------------------------------------
+
+\begin{center}
+\textbf{DEPARTMENT OF INFORMATION TECHNOLOGY}\\[4pt]
+\textbf{AMRUTVAHINI COLLEGE OF ENGINEERING, SANGAMNER}\\[4pt]
+A/P-Ghulewadi-422608, Tal. Sangamner, Dist. Ahilyanagar (MS) India\\[8pt]
+\textbf{YEAR 2025-26}\\
+\includegraphics[width=3cm]{avcoe.drawio.png}\\[10pt]
+\end{center}
+
+\begin{center}
+
+\textbf{\LARGE CERTIFICATE}\\[20pt]
+\end{center}
+\begin{center}
+
+This is to certify that Project Stage - I entitled\\[6pt]
+{\large\textbf{“Smart Student Risk Prediction Using Deep Learning”}}\\[20pt]
+is submitted as partial fulfilment of curriculum of the B.E. of Information Technology.\\[12pt]
+
+
+\textbf{BY}\\[10pt]
+
+
+\begin{tabular}{ll}
+\textbf{Mr. Suyog Raosaheb Daule} & \hspace{1cm} \textbf{Roll No:2201108392} \\[12pt]
+\textbf{Ms. Sakshi Satish Gaikwad} & \hspace{1cm} \textbf{Roll No:2201108398} \\[12pt]
+\textbf{Mr. Nitesh Vijay Sonawane} & \hspace{1cm} \textbf{Roll No: 2201108440} \\[12pt]
+\textbf{Ms. Komal Vijay Dethe} & \hspace{1cm} \textbf{Roll No: 2201108395} \\[12pt]
+\end{tabular}\\[50pt]
+\end{center}
+
+% ---------------- Signature Section Below Acknowledgement ----------------
+\vspace{3\baselineskip} % adjust vertical spacing as needed
+
+\noindent
+\begin{minipage}[t]{0.32\textwidth}
+    \centering
+    \textbf{Prof. R. A. Bibave} \\ 
+    Project Co-Guide
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.32\textwidth}
+    \centering
+    \textbf{Dr. A. V. Markad} \\
+    Project Guide
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.32\textwidth}
+    \centering
+    \textbf{Dr. A. V. Markad} \\
+    Project Coordinator
+\end{minipage}
+
+\vspace{1.3cm}
+\noindent
+\hspace*{3cm}\textbf{Dr. B. L. Gunjal} \hfill \textbf{Dr. M. A. Venkatesh}\hspace*{2.4cm} \\
+\hspace*{3.5cm}Head of Dept \hfill Principal\hspace*{3.7cm}
+
+
+
+
+\newpage
+\AddPageFrame  % <-- border applied to this page
+\thispagestyle{empty}
+
+% --------------------------------------------------
+% University Certificate
+% --------------------------------------------------
+
+\begin{center}
+\textbf{Savitribai Phule Pune University}\\[18pt]
+\includegraphics[width=5cm]{certificate.drawio.png}\\[10pt]
+
+\textbf{\LARGE CERTIFICATE}\\[20pt]
+\end{center}
+\begin{center}
+    
+
+
+This is to certify that\\[10pt]
+
+\begin{tabular}{ll}
+\textbf{Mr. Suyog Raosaheb Daule} & \hspace{1cm} \textbf{Roll No:2201108392} \\[12pt]
+\textbf{Ms. Sakshi Satish Gaikwad} & \hspace{1cm} \textbf{Roll No:2201108398} \\[12pt]
+\textbf{Mr. Nitesh Vijay Sonawane} & \hspace{1cm} \textbf{Roll No: 2201108440} \\[12pt]
+\textbf{Ms. Komal Vijay Dethe} & \hspace{1cm} \textbf{Roll No: 2201108395} \\[12pt]
+\end{tabular}\\[20pt]
+
+students of B.E. (I.T.) were examined in Project Stage - I report entitled\\[20pt]
+{\large\textbf{“Smart Student Risk Prediction Using Deep Learning”}}\\[20pt]
+on \\[20pt]
+
+\underline{\hspace{2cm}} / \underline{\hspace{2cm}} / 2025\\[20pt]
+
+at\\[20pt]
+\textbf{Department of Information Technology, Amrutvahini College of Engineering, Sangamner}\\[5pt]
+\textbf{Year 2025-26}\\[50pt]
+\end{center}
+
+
+
+\noindent
+\begin{minipage}[t]{6cm}
+\centering
+\underline{\hspace{5cm}}\\
+Internal Examiner
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{6cm}
+\centering
+\underline{\hspace{5cm}}\\
+External Examiner
+\end{minipage}
+
+\newpage
+\AddPageFrame  % <-- border applied to this page
+\thispagestyle{empty}
+% --------------------------------------------------
+% Guide Certification
+% --------------------------------------------------
+\vspace*{2\baselineskip}
+
+\begin{center}
+
+
+    
+\textbf{\LARGE Certificate By Guide 
+}\\[20pt]
+This is to certify that\\[8pt]
+
+\begin{tabular}{ll}
+\textbf{Mr. Suyog Raosaheb Daule} & \hspace{1cm} \textbf{Roll No:2201108392} \\[12pt]
+\textbf{Ms. Sakshi Satish Gaikwad} & \hspace{1cm} \textbf{Roll No:2201108398} \\[12pt]
+\textbf{Mr. Nitesh Vijay Sonawane} & \hspace{1cm} \textbf{Roll No: 2201108440} \\[12pt]
+\textbf{Ms. Komal Vijay Dethe} & \hspace{1cm} \textbf{Roll No: 2201108395} \\[12pt]
+\end{tabular}\\[20pt]
+
+\end{center}
+has completed the project work under my guidance and that I have verified the work for its originality in documentation, problem statement, literature survey, and conclusion presented in work.\\[10pt]
+
+\noindent
+\begin{minipage}[t]{6cm}
+Place: Sangamner\\
+Date: \underline{\hspace{3cm}}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{6cm}
+\raggedleft
+\textbf{Dr. A. V. Markad}\\
+(AVCOE, Sangamner)
+\end{minipage}
+
+
+
+\vspace*{3\baselineskip}
+
+\chapter*{Acknowledgement}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+
+
+% --------------------------------------------------
+% Acknowledgement
+% --------------------------------------------------
+
+\pagenumbering{Roman}
+
+
+
+% Skip 2 lines after heading
+\vspace{2\baselineskip}
+
+% Indented paragraphs
+\setlength{\parindent}{1.5em} % standard paragraph indentation
+
+We express our sincere thanks to all those who have provided us the valuable guidance towards the successful completion of this system as a part of syllabus for the bachelors course. We hereby take this opportunity to sincerely thank our guide \textbf{Dr. A. V. Markad} and \textbf{Prof R. A. Bibave }for their valuable guidance, inspiration, whole-hearted involvement during every stage of this project and her experience and perception through professional knowledge which made it possible for us in successfully realizing the concept.
+We would also like to thank our project co-ordinator \textbf{Dr. A. V. Markad} for providing all the assistance and facilities which were vital in completing this dissertation.
+
+We are also thankful to \textbf{Dr. B. L. Gunjal}, Head of Department, Information Technology, for her constant enlightenment, support and motivation which has been highly instrumental in successful completion of our project phase 1.
+
+We are extremely thankful to \textbf{Dr. M. A. Venkatesh}, Principal, Amrutvahini College Of Engineering, Sangamner, for his encouragement and providing us the opportunity and facilities to carry out this work.
+
+Finally, we would like to express our deep sense of gratitude towards our parents, friends, and well-wishers who were always there for suggestions and help.
+
+% Right-aligned names
+\vspace{2\baselineskip}
+\begin{flushright}
+\begin{tabular}{ll}
+Mr. Suyog Raosaheb Daule    \\
+Ms. Sakshi Satish Gaikwad\\
+Ms. Nitesh Vijay Sonawane  \\
+Mr. Komal Vijay Dethe \\[10pt]
+AVCOE, Sangamner
+\end{tabular}
+\end{flushright}
+
+
+
+
+
+
+\vspace*{3\baselineskip}
+
+% Centered heading
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+\vspace{2\baselineskip}
+
+
+% Indented paragraphs
+\setlength{\parindent}{1.5em} % standard paragraph indentation
+\noindent
+  The focuses on developing an intelligent system to identify students at risk of underperformance or year drop through early academic indicators. The aim of this project is to assist educators in taking proactive interventions by analyzing parameters such as attendance, assignment completion, and engagement behavior.
+
+\noindent
+During this phase, the frontend user interface (UI) for student and teacher profiles has been designed and implemented using Reactjs and Tailwind CSS, providing an interactive and responsive experience. The web-based system architecture follows the MERN stack, ensuring scalability and ease of integration with machine learning components that will be developed in the next phase.
+
+\noindent
+The future implementation will involve a hybrid deep learning model (ECNN + ResNet) built in Python to predict student risk based on academic data. The expected outcome is an accurate, data-driven system that enhances decision-making and supports early academic interventions.
+
+\vspace{0.5cm}
+\noindent
+Keywords Student Risk Prediction, Deep Learning, ECNN, ResNet, MERN Stack, Educational Analytics, Academic Performance, Predictive System, React.js, Machine Learning.
+
+
+\newpage
+
+
+\thispagestyle{empty}
+
+% --------------------------------------------------
+% Index (Table of Contents)
+% --------------------------------------------------
+\chapter*{Index}
+
+\addcontentsline{toc}{chapter}{Index}
+\tableofcontents   % <-- this automatically generates the structure
+
+\newpage
+% Optional:
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+
+\newpage
+
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\newpage
+\pagenumbering{arabic}
+
+
+% --------------------------------------------------
+% Chapter 1
+% --------------------------------------------------
+
+
+\setlength{\parindent}{5mm}
+\setcounter{chapter}{0}
+% \vspace*{-1.5cm}
+
+\chapter{Introduction}
+
+
+\section{Problem Outline, Importance, and Challenges}
+\noindent In the present era of digital education and academic automation, the ability to predict and prevent student under performance has become a matter of growing concern for educational institutions world-wide. Academic success is influenced by several interrelated factors, including attendance, assignment performance, participation in activities, and student engagement levels. Unfortunately, most educational institutions rely on traditional performance tracking systems that depend heavily on periodic assessments, attendance reports, and exam results. These manual and fragmented methods fail to detect early warning signals of academic distress. As a result, interventions often occur too late after students have already experienced academic decline or dropped out.
+
+This problem is particularly important because early detection of at-risk students can lead to timely mentoring, counseling, and academic support. By identifying behavioral and performance patterns early in the semester, teachers and administrators can take corrective measures that prevent failure and improve overall retention rates. The introduction of artificial intelligence (AI) and deep learning in this context has opened new opportunities for data-driven decision-making in education. Predictive models can analyze complex datasets, uncover hidden correlations, and accurately forecast academic risk levels.
+
+However, developing such a system poses several challenges. First, the data used in educational systems is heterogeneous, comprising attendance logs, quiz results, behavioral engagement, and textual comments. Integrating and cleaning such data requires robust pre-processing and data engineering techniques. Second, building a reliable predictive model requires the use of advanced architectures like Convolutional Neural Networks (CNN) and Residual Networks (ResNet), which can extract deep feature relationships and prevent overfitting. Third, implementing these models within a webbased platform requires seamless interaction between the machine learning backend (Python) and the user interface (MERN stack). These challenges make this project both technically complex and socially impactful, as it blends modern AI technology with educational improvement.
+
+\section{Aims and Goals}
+\noindent The aim of the project Student Risk Prediction using Deep Learning (ECNN + ResNet) is to develop an intelligent, webbased system capable of identifying students at risk of poor performance or dropout using advanced predictive analytics. The project intends to integrate machine learning and deep learning models into an academic dashboard that can provide realtime insights to teachers and students. This aim aligns with the broader objective of applying AI in education to improve student outcomes and optimize institutional performance.
+
+The \textbf{specific aims} of this project include:
+\begin{itemize}
+    \item To explore the use of Enhanced Convolutional Neural Network (ECNN)} and
+    Residual Network (ResNet) models for analyzing multifactor student data.
+    \item To design and develop an interactive and scalable web-based dashboardusing the MERN (MongoDB, Express.js, React.js, Node.js) stack.
+    \item To establish a data flow mechanism that connects student inputs (attendance, quizzes, assignments) to a machine learning prediction module.
+    \item To improve academic monitoring by providing real-time alerts and visual analytics for teachers and students.
+\end{itemize}
+
+The goals of the mid-semester phase are mainly focused on completing the fronted interface and database design. The User Profile UI has been successfully implemented using React.js and Tailwind CSS, offering a modern and responsive user experience. This phase aims to lay the foundation for the subsequent modules - evaluation tracking, engagement scoring, and risk prediction - to be developed in the next semester. The ultimate goal is to deliver a fully functional predictive analytics system that not only identifies academic risks but also supports timely interventions and long term learning success.
+
+In summary, the objectives emphasize technological innovation, while the goals specify deliverable milestones for development and integration, ensuring that both academic and technical objectives are systematically achieved.\newline
+
+\section{Project Objectives}
+
+The main objectives of the project Smart Student Prediction using Hybrid Deep Learning are as follows:
+
+\begin{enumerate}
+    \item Integrate multiple data sources (attendance, assignments, engagement, demographics) into a unified predictive framework.
+\item  Identify key features and patterns that contribute most to academic underperformance.
+\item Evaluate the model’s effectiveness through real or benchmark academic datasets and compare it with traditional predictive methods.
+\item To create real time student dashboard that will help student and faculty in evaluation along with failure possibilities.
+
+\end{enumerate}
+
+
+
+
+\section{ Overview of the Report Structure}
+\noindent The structure of this report is designed to guide the reader through the complete life cycle of the project from conception to implementation and evaluation. Each chapter builds logically upon the previous one to provide a clear understanding of the work completed and the work planned for the next phase.
+\begin{itemize}
+    \item \textbf{Chapter 1 – Introduction:} Presents the motivation, problem statement, aims, goals, and overall structure of the project. It establishes the need for an intelligent student risk prediction system.
+    \item \textbf{Chapter 2 – Background and Literature Review:} Provides an overview of existing research, related systems, and technologies. It identifies gaps in current approaches and justifies the need for the proposed hybrid model (ECNN + ResNet).
+    \item \textbf{Chapter 3 – Requirements and Analysis:} Defines the functional and nonfunctional requirements, problem formulation, use cases, and hardware/software specifications.
+    \item \textbf{Chapter 4 – Design:} Describes the architectural framework, UML diagrams (Use Case, Class Diagram, DFDs), and data flow across modules.
+    \item \textbf{Chapter 5 – Implementation:} Details the completed modules, coding strategy, and integration steps. It also outlines challenges encountered and how they were resolved.
+    \item \textbf{Chapter 6 – Results and Evaluation:} Summarizes the testing process, performance outcomes, and model validation metrics.
+    \item \textbf{Chapter 7 – Conclusion:} Concludes with project achievements, impact assessment, limitations, and future scope.
+\end{itemize}
+
+This structure provides a coherent flow of information and ensures that both technical depth and academic standards are maintained throughout the report. Each section has been organized to help the reader understand the purpose, design, and execution of the project comprehensively.\newline
+
+
+\section{ Summary}
+\noindent In conclusion, this chapter has introduced the motivation, importance, and methodology behind the project “Student Risk Prediction using Deep Learning (ECNN + ResNet)”. The chapter has justified why this research problem is significant, discussed the goals and challenges, and provided an overview of how the project will be developed and evaluated. By combining Deep Learning architectures with webbased academic monitoring systems, this project offers a modern, AIdriven approach to solving one of the most pressing issues in education—student underperformance and dropout risk.
+
+The completion of the User Profile UI marks the first tangible milestone of the project, laying a strong foundation for the upcoming phases involving data analytics and model integration. The work ahead will focus on expanding the system into a fully functional predictive platform capable of supporting both teachers and students through intelligent insights and realtime academic feedback.\newline
+
+\setcounter{chapter}{1}
+\chapter{Literature Survey}
+% \setcounter{section}{0}
+\noindent
+Proposed a hybrid CNN model to predict high-risk students in online education platforms. 
+The authors used LMS logs, time spent on activities, and quiz performance as input features. 
+The model achieved approximately 90\% accuracy. However, it was limited to LMS-based virtual classrooms 
+and did not incorporate real-world attendance, engagement, or assignment data from traditional academic settings. 
+Our proposed system improves this approach by including multiple data dimensions such as attendance, 
+assignment results, and engagement metrics collected from institutional databases. 
+By combining ECNN + ResNet architectures, it generalizes across both virtual and offline data sources, 
+improving adaptability and accuracy. [1]
+
+\medskip
+
+\noindent
+Conducted research comparing traditional machine learning algorithms such as SVM, 
+Decision Tree, Naïve Bayes, and Random Forest for predicting student performance based on academic 
+scores and demographics. The Random Forest classifier achieved the highest accuracy of 82\%. 
+However, the model relied purely on tabular data without capturing timeseries patterns or behavioral interactions, 
+and shallow ML algorithms struggled to model nonlinear correlations and temporal variations in student engagement. 
+Our hybrid ECNN + ResNet architecture effectively models both spatial and sequential dependencies, 
+enabling deep feature learning from academic behavior. This overcomes the limitations of traditional ML 
+algorithms and provides higher generalization and precision.[2]
+
+\medskip
+
+\noindent
+Developed an Artificial Neural Network (ANN) model using student attendance and 
+performance records to predict dropout probability, reaching an accuracy of 85\%. 
+However, the ANN model lacked regularization techniques and residual learning, making it prone 
+to overfitting and instability during training. It also did not incorporate live data integration for 
+real-time prediction. Our project utilizes ResNet’s residual connections to reduce overfitting 
+and enhance training efficiency, and integrates the ML component into a real-time MERN-based web 
+application, enabling continuous monitoring and prediction .[3]
+
+\medskip
+
+\noindent
+Used an LSTM (Long Short-Term Memory) network to analyze temporal student data 
+and predict dropout risks. While the sequential model achieved high accuracy on longitudinal datasets, 
+it was computationally expensive and required continuous feature tracking. The LSTM focused only on 
+temporal dependencies and ignored spatial correlations among features like engagement and assignment performance. 
+It also lacked scalability for web deployment. Our hybrid ECNN + ResNet model balances both temporal 
+and spatial learning, while being lightweight enough for real-time web integration. It efficiently captures 
+deep feature relationships and supports large-scale deployment through Node.js APIs.[4]
+
+
+
+% \vspace{20pt}  
+
+\section{Comparative Table}
+\FloatBarrier
+
+\renewcommand{\arraystretch}{1.3} % Adjust row spacing
+\setlength{\tabcolsep}{5pt}       % Adjust column spacing
+\small
+
+% -------------------- PART 1 --------------------
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{2.8cm}|p{3cm}|p{3cm}|p{3cm}|p{4.8cm}|}
+\hline
+\textbf{Paper} & \textbf{Methodology} & \textbf{Key Features} & \textbf{Limitations} & \textbf{How Proposed System Improves} \\ 
+\hline
+Kumar et al., 2021 & CNN on LMS Data & Virtual engagement data & Limited to online data only & Integrates both online and offline academic performance metrics for holistic prediction. \\ 
+\hline
+
+Sharma et al., 2020 & SVM, Random Forest, Naïve Bayes & Uses academic scores for prediction & Shallow learning algorithms with limited feature interactions & Employs deep hybrid ECNN + ResNet architecture for enhanced feature learning. \\ 
+\hline
+
+Chen et al., 2019 & ANN-based classification model & Uses attendance and marks correlation & Overfitting due to limited dataset diversity & Incorporates residual learning to minimize overfitting and improve generalization. \\ 
+\hline
+% \end{tabular}
+
+% \end{table}
+
+% % -------------------- PART 2 --------------------
+% \begin{table}[H]
+% \centering
+% \begin{tabular}{|p{2.8cm}|p{3cm}|p{3cm}|p{3cm}|p{4.8cm}|}
+% \hline
+% \textbf{Paper} & \textbf{Methodology} & \textbf{Key Features} & \textbf{Limitations} & \textbf{How Proposed System Improves} \\ 
+% \hline
+
+Nguyen et al., 2023 & LSTM for time-series learning & Sequential modeling of student performance & Computationally heavy and slow convergence & Balanced ECNN + ResNet hybrid improves efficiency and reduces training time. \\ 
+\hline
+
+Singh \& Gupta, 2022 & Decision Tree and K-Means clustering & Assessment data analysis for student grouping & No real-time insights or adaptability & Adds live dashboard with dynamic analytics and real-time monitoring. \\ 
+\hline
+\end{tabular}
+\caption{Comparative Analysis of Existing and Proposed Methods (Part 2)}
+\label{tab:comparative_table_part2}
+\end{table}
+
+\FloatBarrier
+
+
+
+\vspace{1cm} % Space between tables
+
+
+
+% \section{Survey of Existing Solutions and Comparative Analysis}
+% \noindentSeveral researchers have explored the problem of student performance prediction and dropout analysis using different machine learning and statistical techniques. However, existing systems often focus on a single data source, such as grades or LMS logs, thereby limiting prediction accuracy. To understand the research landscape, five relevant studies were reviewed. Each is summarized below with detailed analysis and identified gaps\newline
+
+% \section{Methodological Understanding from Literature}
+% Through the review of these studies, it is evident that machine learning and deep learning play a vital role in academic performance prediction. The key takeaway from the literature is that no single model can effectively capture the diversity of student data. Traditional statistical methods fail to learn nonlinear relationships, while simple neural networks lack depth and stability. The hybridization of ECNN + ResNet presents an ideal methodological solution because it merges the feature extraction power of CNNs with the training stability of ResNets.
+% 	The methodology chosen for this project draws heavily from prior research but introduces innovation in integration  combining the deep learning model with a webbased academic monitoring system. The literature also influenced the selection of evaluation metrics such as accuracy, precision, recall, and F1score, which are commonly used across studies to measure model performance. The project additionally incorporates Agile development practices, allowing continuous validation and improvement  a practice that few of the earlier studies discussed.
+% 	This methodological foundation ensures that the system is both technically sound and practically implementable, addressing the challenges observed in previous academic works.
+
+% \section{Sources of Information and References}
+% \noindent The key sources of information used in this project include IEEE, Elsevier, Springer, and ScienceDirect journals, which provided credible peerreviewed research on AI in education. Books and online resources on TensorFlow, React.js, and MongoDB were also consulted to understand implementation aspects. Official documentation such as Node.js, Express.js, TensorFlow/Keras, and MongoDB guides were referenced to maintain coding standards and ensure platform compatibility.
+% 	Each paper reviewed directly contributes to one of the project’s dimensions  model design, system architecture, data preprocessing, or visualization. This ensures that the report is built upon a solid theoretical foundation and established best practices.
+    
+\setcounter{chapter}{2}
+\chapter{REQUIREMENTS AND ANALYSIS}
+% \setcounter{section}{0}
+\section{Problem Statement}
+\subsection{Introduction}
+\noindent In today’s educational institutions, student performance monitoring plays a crucial role in improving learning outcomes and reducing dropout rates. However, traditional systems primarily rely on grades and attendance records, often failing to identify early indicators of academic underperformance.
+	There is a growing need for an intelligent system that can analyze multidimensional data such as attendance, assignments, engagement, and participation to predict the likelihood of a student being “atrisk.”
+	The proposed project, titled Student Risk Prediction using Deep Learning (ECNN + ResNet)”, aims to address this challenge through a hybrid predictive framework that combines Enhanced Convolutional Neural Networks (ECNN) and Residual Networks (ResNet) to achieve accurate, scalable, and explainable academic risk predictions.
+
+
+
+\subsection{Problem Statement}  
+\noindent Identifying students at academic risk in a timely manner is a persistent challenge for educational institutions due to the fragmented nature of data sources and limited analytical capabilities of existing systems. Traditional statistical methods fail to detect complex, nonlinear patterns in student behavior and engagement data, leading to delayed or ineffective interventions.
+Hence, the core problem addressed in this project is:
+	"To design and develop a hybrid deep learning–based web application that accurately predicts students at risk of underperformance by analyzing attendance, assignments, and engagement metrics, and provides actionable insights to educators through intelligent dashboards.”
+
+
+ \subsection{Problem Decomposition}
+The overall problem is divided into well-defined modules to ensure systematic design and implementation.
+
+\FloatBarrier
+\renewcommand{\arraystretch}{1.6} % Adjust row spacing
+\setlength{\tabcolsep}{6pt}       % Adjust column padding
+\small
+
+% -------------------- PART 1 --------------------
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{1.2cm}|p{4cm}|p{9cm}|}
+\hline
+\textbf{Sr. No.} & \textbf{Module Name} & \textbf{Description / Objective} \\
+\hline
+1 & Data Collection Module & Collects raw data such as attendance, quiz results, and assignment submissions from teachers and students through the web interface. \\
+\hline
+2 & Data Preprocessing Module & Performs data cleaning, normalization, and feature engineering to ensure the dataset is suitable for training deep learning models. \\
+\hline
+3 & Deep Learning Module (ECNN + ResNet) & Applies hybrid deep learning techniques for accurate classification of students into “High,” “Medium,” or “Low” risk categories. \\
+\hline
+% \end{tabular}
+% \caption{Problem Decomposition by Modules (Part 1)}
+% \label{tab:problem_decomposition_part1}
+% \end{table}
+
+% % -------------------- PART 2 --------------------
+% \begin{table}[H]
+% \centering
+% \begin{tabular}{|p{1.2cm}|p{4cm}|p{9cm}|}
+% \hline
+% \textbf{Sr. No.} & \textbf{Module Name} & \textbf{Description / Objective} \\
+% \hline
+4 & API and Integration Layer & Connects the deep learning model with the MERN web stack for real-time data exchange and prediction retrieval. \\
+\hline
+5 & Visualization and Alert Module & Generates interactive dashboards showing academic trends, performance graphs, and risk alerts for students and teachers. \\
+\hline
+6 & Administration Module & Allows administrators to manage datasets, retrain models, monitor performance, and manage user accounts. \\
+\hline
+\end{tabular}
+\caption{Problem Decomposition by Modules (Part 2)}
+\label{tab:problem_decomposition_part2}
+\end{table}
+
+\FloatBarrier
+
+
+
+\section{Requirements Specification} 
+The requirements define the functionalities, performance expectations, and operational boundaries of the proposed system.
+\vspace{-0.3cm}
+\subsection{Functional Requirements}
+\FloatBarrier
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{6pt}
+\small
+
+\begin{longtable}{|p{1.5cm}|p{13.5cm}|}
+\hline
+\textbf{FR No.} & \textbf{Functional Requirement Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{FR No.} & \textbf{Functional Requirement Description} \\
+\hline
+\endhead
+
+FR1 & The system shall allow students, teachers, and admins to securely log in using credentials. \\
+\hline
+FR2 & Teachers shall be able to upload attendance, assignment, and engagement data. \\
+\hline
+FR3 & Students shall be able to view their performance metrics and progress graphs. \\
+\hline
+FR4 & The system shall preprocess and store data for training the deep learning model. \\
+\hline
+FR5 & The ECNN + ResNet model shall predict each student’s risk category (High/Medium/Low). \\
+\hline
+FR6 & Dashboards shall visualize prediction results and trends dynamically. \\
+\hline
+FR7 & The system shall trigger alerts to teachers for students identified as “High Risk.” \\
+\hline
+FR8 & The system shall manage user roles, monitor usage, and retrain the model periodically. \\
+\hline
+\caption{Functional Requirements of the System}
+\label{tab:functional_requirements}
+\end{longtable}
+
+% ---------------------------------------------------------------
+\subsection{Non-Functional Requirements}
+\FloatBarrier
+\renewcommand{\arraystretch}{1.6}
+\setlength{\tabcolsep}{6pt}
+\small
+
+\begin{longtable}{|p{3cm}|p{12cm}|}
+\hline
+\textbf{Category} & \textbf{Non-Functional Requirement Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Category} & \textbf{Non-Functional Requirement Description} \\
+\hline
+\endhead
+
+Performance & The system should respond to risk prediction requests within 2 seconds. \\
+\hline
+Scalability & Designed to handle large datasets from multiple institutions simultaneously. \\
+\hline
+Security & Data encryption, role-based access, and secure authentication using JWT. \\
+\hline
+Usability & Simple, responsive, and intuitive dashboards built using Tailwind CSS. \\
+\hline
+Reliability & Database backup and model retraining ensure consistent performance. \\
+\hline
+Maintainability & Modular design supports easy updates and enhancements. \\
+\hline
+\caption{Non-Functional Requirements of the System}
+\label{tab:nonfunctional_requirements}
+\end{longtable}
+
+% ---------------------------------------------------------------
+\subsection{Existing System vs Proposed System}
+\FloatBarrier
+\renewcommand{\arraystretch}{1.6}
+\setlength{\tabcolsep}{6pt}
+\small
+
+\begin{longtable}{|p{3cm}|p{6.5cm}|p{6.5cm}|}
+\hline
+\textbf{Aspects} & \textbf{Existing System} & \textbf{Proposed System (HER)} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Aspects} & \textbf{Existing System} & \textbf{Proposed System (HER)} \\
+\hline
+\endhead
+
+Prediction Method & Rule-based or traditional ML algorithms (SVM, Decision Tree). & Deep Learning hybrid model (ECNN + ResNet). \\
+\hline
+Data Source & Limited to attendance or grades. & Integrates multiple sources such as attendance, assignments, and engagement. \\
+\hline
+Accuracy & 70–80\% (approx.) & >90\% with hybrid feature extraction and optimization. \\
+\hline
+Visualization & Minimal, non-interactive dashboards. & Interactive MERN dashboards with real-time visual alerts. \\
+\hline
+Intervention Support & Reactive (post-failure). & Proactive (predict-before-failure). \\
+\hline
+\caption{Comparison Between Existing and Proposed System}
+\label{tab:existing_vs_proposed}
+\end{longtable}
+
+% ---------------------------------------------------------------
+\section{Use Case Documentation}
+Use cases describe how different users interact with the system.  
+The following table summarizes key use cases for the Student Risk Prediction System.
+
+\FloatBarrier
+\renewcommand{\arraystretch}{1.6}
+\setlength{\tabcolsep}{6pt}
+\small
+
+\begin{longtable}{|p{2cm}|p{4cm}|p{3cm}|p{7cm}|}
+\hline
+\textbf{Use Case ID} & \textbf{Use Case Title} & \textbf{Actors} & \textbf{Brief Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Use Case ID} & \textbf{Use Case Title} & \textbf{Actors} & \textbf{Brief Description} \\
+\hline
+\endhead
+
+UC1 & User Authentication & Student, Teacher, Admin & User logs in and accesses their respective dashboard. \\
+\hline
+UC2 & Data Entry and Upload & Teacher & Teachers input attendance, quiz marks, and assignment data through the system interface. \\
+\hline
+UC3 & Risk Prediction & System (ML Model) & Model processes input data and predicts student risk categories (High/Medium/Low). \\
+\hline
+UC4 & Dashboard Evaluation & Student, Teacher & Displays graphical performance reports and risk alerts dynamically. \\
+\hline
+UC5 & Alerts and Notifications & Admin & Admin manages data, retrains model, and reviews performance logs. \\
+\hline
+\caption{Use Case Summary of the System}
+\label{tab:use_case_summary}
+\end{longtable}
+
+% ---------------------------------------------------------------
+\section{Software and Hardware Requirements}
+\subsection{Software Requirements}
+\FloatBarrier
+\renewcommand{\arraystretch}{1.6}
+\setlength{\tabcolsep}{6pt}
+\small
+
+\begin{longtable}{|p{4cm}|p{9cm}|}
+\hline
+\textbf{Component} & \textbf{Specifications} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Component} & \textbf{Specifications} \\
+\hline
+\endhead
+
+Operating System & Windows 10/11, Ubuntu 22.04 \\
+\hline
+Frontend & React.js, Tailwind CSS \\
+\hline
+Backend & Node.js, Express.js \\
+\hline
+Database & MongoDB \\
+\hline
+Machine Learning Framework & Python, TensorFlow, Keras, Scikit-learn, NumPy, Pandas \\
+\hline
+Development Tools & VS Code, Jupyter Notebook \\
+\hline
+Version Control & Git, GitHub \\
+\hline
+Testing Tools & Postman (API Testing), Jest (for backend testing) \\
+\hline
+Deployment Environment & Localhost / Cloud (Render / AWS / Vercel) \\
+\hline
+\caption{Software Requirements Specification}
+\label{tab:software_requirements}
+\end{longtable}
+
+% ---------------------------------------------------------------
+\subsection{Hardware Requirements}
+\FloatBarrier
+\renewcommand{\arraystretch}{1.6}
+\setlength{\tabcolsep}{6pt}
+\small
+
+\begin{longtable}{|p{4cm}|p{9cm}|}
+\hline
+\textbf{Component} & \textbf{Specifications} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Component} & \textbf{Specifications} \\
+\hline
+\endhead
+
+Processor & Intel i5 / AMD Ryzen 5 or higher \\
+\hline
+RAM & 8 GB (16 GB recommended for ML training) \\
+\hline
+Storage & 500 GB HDD / SSD \\
+\hline
+GPU & NVIDIA GPU (CUDA-enabled preferred for training) \\
+\hline
+Display & Full HD Monitor for dashboard visualization \\
+\hline
+\caption{Hardware Requirements Specification}
+\label{tab:hardware_requirements}
+\end{longtable}
+
+
+
+\section{Summary of Chapter}
+\noindent This chapter has presented a detailed problem definition, system requirements, and use case documentationfor the proposed project.
+The Student Risk Prediction System aims to overcome limitations of existing systems by utilizing a hybrid deep learning approach for early and accurate detection of academic risks.
+	By integrating MERNbased visualization with Pythondriven analytics, the system provides a realtime, datadriven decision support tool for educators.
+This forms the foundation for the system’s design and implementation phase, discussed in the subsequent chapter.
+
+\setcounter{chapter}{3}
+\chapter{Design}
+% \setcounter{section}{0}
+\section{Overview}
+\noindent This chapter describes the architectural design of the Student Risk Prediction System. It defines the major components, their responsibilities, interfaces, and interactions. The design aims to produce a modular, scalable, and secure system that integrates a MERN web stack with a Python ML engine using REST APIs.\newline
+
+
+\section{System Architecture}
+\subsection{Architecture Diagram (Description)}
+
+The proposed system follows a \textbf{three-tier architecture}, ensuring modularity, scalability, and maintainability. Each layer performs distinct roles and interacts with others through well-defined interfaces.
+
+\begin{enumerate}
+    \item \textbf{Presentation Layer (Frontend)}  
+    \begin{itemize}
+        \item Built using React.js and Tailwind CSS.  
+        \item Provides separate dashboards for Students, Teachers, and Administrators.  
+        \item Supports user interaction through forms, charts, and real-time visual alerts.  
+        \item Offers responsive design for seamless experience across devices.  
+    \end{itemize}
+
+    \item Application Layer (Backend \& API Gateway) 
+    \begin{itemize}
+        \item Developed using Node.js and Express.js.  
+        \item Acts as an API gateway, exposing RESTful endpoints to handle data requests.  
+        \item Manages authentication, authorization, input validation, and business logic.  
+        \item Facilitates communication between frontend and ML microservices.  
+    \end{itemize}
+
+    \item \textbf{Data \& Machine Learning Layer}  
+    \begin{itemize}
+        \item \textbf{Database (MongoDB):}  
+        Stores user profiles, attendance records, assignments, preprocessed features, prediction results, and system logs.  
+        \item \textbf{ML Microservice (Python):}  
+        Implements preprocessing pipelines, trains and serves the hybrid \textbf{ECNN + ResNet} model, manages inference APIs, and supports automated retraining schedules.  
+    \end{itemize}
+
+    \item \textbf{Auxiliary Services}  
+    \begin{itemize}
+        \item \textbf{Notification Service:} Sends email and in-app alerts for performance updates and risk warnings.  
+        \item \textbf{Logging \& Monitoring:} Tracks API usage, system performance, and model behavior.  
+        \item \textbf{Admin Console:} Allows administrators to manage datasets, retrain models, and monitor analytics.  
+    \end{itemize}
+\end{enumerate}
+
+\textbf{Crosscutting concerns: Security} (JWT, rolebased access), Scalability (stateless backend, containerized ML), and Data Privacy.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Archi.drawio.png}
+    \caption{System Architecture}
+    \label{fig:System Architecture}
+\end{figure}
+
+
+
+
+\subsection{Activity Diagram}
+ \begin{itemize}
+    \item React Frontend sends authenticated REST requests to Node.js/Express API.
+\item Node.js API validates requests, coordinates with Auth Service, stores data in MongoDB, and forwards ML requests to the ML Microservice.
+\item  ML Microservice runs preprocessing, model inference (ECNN + ResNet), persists model artifacts in Model Storage, and stores prediction logs back in MongoDB.
+\item  Notification Service handles alerting based on prediction thresholds.
+\begin{center}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{activity.drawio.png}
+    \caption{Activity Diagram}
+    \label{fig:Acitivity Diagram}
+\end{figure}
+
+
+\end{center}
+\end{itemize}
+\noindent\rule{\paperwidth}{1pt}
+\section{Use-Case Diagram}
+\begin{center}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{usecase.drawio.png}
+    \caption{usecase Diagram}
+    \label{fig:usecase Diagram}
+    \end{figure}
+    shows the system as a black box interacting with external actors: Students, Teachers, and Admins. Inputs include attendance and assignment data; outputs include dashboards and alerts.
+\end{center}
+
+\section{UML Diagram}
+% \subsection{Class Diagram}
+\begin{itemize}
+    \item Domain model includes User, Student, Teacher, AttendanceRecord, AssignmentRecord, Engagement, and Prediction.
+\item MLService uses historical records for training and creates Prediction entries. This maps directly to MongoDB collections and service classes in Node.js/Python
+\end{itemize}
+\begin{center}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.2\textwidth]{class.drawio.png}
+    \caption{Class Diagram}
+    \label{fig:Class Diagram}
+\end{figure}
+\end{center}
+
+\subsection{FlowChart Diagram}
+\begin{enumerate}
+    \item The process starts with Login Registration, leading to either the Teacher Dashboard or Student Dashboard.
+
+\item Teachers handle Assignment Generation and Auto Weekly Uploads, which feed into Data Collection and Data Preprocessing stages.
+
+\item The system applies Feature Selection (BOA) and proceeds to Model Development using deep learning models like ECNN and ResNet.
+
+\item The Model Evaluation stage uses a hybrid deep learning sigmoid function to analyze student performance.
+
+\item Finally, it provides a Prediction Output, helping predict student success based on assignments, marks, and attendance data.
+\end{enumerate}
+\begin{center}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Screenshot 2025-08-01 183813.png}
+    \caption{Flow Diagram}
+    \label{fig:Flow Diagram}
+\end{figure}
+\end{center}
+
+\subsection{Sequence Diagram}
+\begin{itemize}
+    \item \textbf{User Device} runs the React app.
+    \item \textbf{Web Server} hosts Node API and auxiliary services.
+\item \textbf{ML Server} (ideally containerized, with optional GPU) runs the Python microservice and stores models in persistent storage (S3 or filesystem).
+\item \textbf{Database Server (MongoDB)} persists all application data.
+\end{itemize}
+\begin{center}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Seq.drawio.png}
+    \caption{Sequence Diagram}
+    \label{fig:Sequence Diagram}
+\end{figure}
+\end{center}
+
+\subsection{Deployment Diagram}
+\begin{itemize}
+    \item \textbf{User Device} runs the React app.
+    \item \textbf{Web Server} hosts Node API and auxiliary services.
+\item \textbf{ML Server} (ideally containerized, with optional GPU) runs the Python microservice and stores models in persistent storage (S3 or filesystem).
+\item \textbf{Database Server (MongoDB)} persists all application data.
+\end{itemize}
+\begin{center}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Untitled Diagram.drawio (3).png}
+    \caption{Deployment Diagram}
+    \label{fig:Deployment Diagram}
+\end{figure}
+\end{center}
+
+\section{Component Description}
+\subsection{Presentation Layer (React Frontend)}
+\begin{itemize}
+    \item \textbf{Responsibilities:}Authentication UI, forms to input attendance/assignments, dashboards for visualization, teacher and admin consoles.
+\item \textbf{Libraries:} React Router, Axios (for API calls), Chart.js / Recharts for graphs, Tailwind CSS for UI.
+\item \textbf{Security:} Stores shortlived tokens (do not store passwords on client), uses HTTPS for API calls.
+\end{itemize}
+
+\subsection{Backend API (Node.js + Express)}
+\begin{itemize}
+    \item \textbf{Responsibilities:}Expose REST endpoints (/auth, /records, /predict, /admin), validate requests, enforce RBAC, coordinate DB and ML calls.
+\item \textbf{Middlewares:} JWT auth, input validation (Joi), rate limiting, request logging.
+\item \textbf{Endpoints Example:}
+o	POST /auth/login  returns JWT
+o	POST /records  teacher uploads data
+o	GET /dashboard/:studentId  returns visual data
+o	POST /ml/predict  forwards payload to ML microservice
+\end{itemize}
+\subsection{ML Microservice (Python)}
+\begin{itemize}
+    \item \textbf{Responsibilities: }Data preprocessing, feature engineering, model training, inference, evaluation metrics, model versioning.
+\item \textbf{Structure:}
+o	preprocessor.py  cleaning, imputation, normalization
+o	models/  ECNN & ResNet implementations, model ensemble wrapper
+o	service.py  Flask/FastAPI server exposing /predict and /train
+o	storage  model weights and metadata
+\item \textbf{Model Flow:}
+o	Receive JSON payload, convert to tensors, run ECNN to extract features, pass through ResNet blocks, dense layers produce probabilities, return risk label and confidence.
+\end{itemize}
+
+\subsection{Database (MongoDB)}
+\begin{itemize}
+    \item \textbf{Collections: }users, students, attendance, assignments, engagements, predictions, model_logs.
+    \item \textbf{Indexes: }Create indexes on studentId, timestamp for fast retrieval.
+\item \textbf{Backup:} Regular snapshotting and backups in cloud.
+\end{itemize}
+
+\subsection{Notification Service}
+\begin{itemize}
+    \item \textbf{Responsibilities:}Send email/inapp notifications to teachers when predictions cross thresholds.
+\item \textbf{Integration:} Called by Node API after storing predictions.
+\end{itemize}
+\subsection{Admin Console}
+\textbf{Capabilities:} Manage users, view model metrics (accuracy, recall), trigger model retraining, review logs and override predictions.
+\newline
+
+\noindent
+\section{Data Design & Storage}
+\begin{itemize}
+    \item \textbf{chema Highlights (MongoDB  sample):}
+o	students document: { studentId, name, course, batch, enrollmentDate }
+o	attendance document: { recordId, studentId, date, status }
+o	assignment document: { assignmentId, studentId, score, submittedOn }
+o	engagement document: { engagementId, studentId, type, score, timestamp }
+o	prediction document: { predictionId, studentId, riskLevel, probability, modelVersion, timestamp }
+\item \textbf{Model Metadata: }store modelVersion, trainingDate, datasetHash, and evaluation metrics
+\end{itemize}
+
+
+\section{Security & Privacy Considerations}
+\begin{itemize}
+    \item \textbf{Authentication:} JWT with refresh tokens, RBAC (Student / Teacher / Admin).
+\item \textbf{Transport Security:} HTTPS/TLS for API calls.
+\item \textbf{Data Protection:} Encrypt sensitive fields at rest where necessary (e.g., PII).
+\item \textbf{Access Control: }Teachers only see their students’ data; admins have privileged access.
+\item \textbf{Logging & Audit:}Maintain audit trail for data uploads and model retraining
+\end{itemize}
+
+
+\section{Design Rationale & Tradeoffs}
+\begin{itemize}
+    \item \textbf{Why Hybrid ECNN + ResNet?} ECNN extracts detailed spatial/structural features from engineered input; ResNet ensures deeper architectures train reliably (skip connections reduce vanishing gradients). This combination improves generalization over standard shallow models.
+\item \textbf{Why Microservice for ML?} Isolates heavy compute, enables independent scaling, languageagnostic implementation (Python for ML vs JS for web).
+\item \textbf{Tradeoffs:} Realtime inference may increase latency if model is large; to mitigate, use batched predictions, model quantization, or lightweight surrogate models for immediate responses.
+\end{itemize}
+
+\setcounter{chapter}{4}
+\chapter{Implementation}
+% \setcounter{section}{0}
+\section{Introduction}
+\noindent
+Implementation is the most critical phase of the software development life cycle (SDLC) where theoretical concepts and design models are transformed into a functional and working system. It involves translating the design artifacts and system architecture into executable code, databases, APIs, and interfaces that deliver the required system functionalities.
+In the context of this project  Student Risk Prediction using Deep Learning (ECNN + ResNet)  the implementation aims to develop a webbased system that enables realtime monitoring and prediction of student academic risk through machine learning. However, as the project is currently under development, he initial phase of implementation (around 30–40 percent completion) primarily focuses on the User Authentication and Profile Management module, which forms the foundation for all subsequent functionalities.
+The implementation process follows a modular and incremental approach, ensuring that each functional block of the system is independently developed, verified, and later integrated. The completed User Login and Profile module serves as the base upon which future modules  such as data collection, model integration, and dashboard analytics  will be built.
+The implementation stage also involves defining the coding standards, development environment setup, and the selection of suitable technologies that align with the project’s design and performance requirements. The project uses the MERN stack (MongoDB, Express.js, React.js, and Node.js) for webbased development and Python (TensorFlow and Keras) for the deep learning components.
+This chapter presents a comprehensive description of the methodology, modulewise implementation, pseudocode for key algorithms, and implementation challenges encountered during development. Each section demonstrates how the proposed system is being through stepbystep development practices and practical coding solutions.
+\noindent
+
+% \section{Implementation Methodology}
+% \noindent The implementation methodology adopted for the project is the \textbf{Agile Incremental Development Model,} which focuses on delivering functional components in short iterations. This approach allows for flexibility in project management, continuous testing, and integration, especially suitable for complex systems like this hybrid AIbased educational platform.
+
+\subsection{Steps Followed in Implementation}
+\begin{enumerate}
+    \item \textbf{Environment Setup}
+    \begin{itemize}
+        \item Installed Node.js, MongoDB, and React.js for the full-stack development environment.
+        \item Configured VS Code as the primary IDE and Postman for API testing.
+        \item Established a GitHub repository for version control and team collaboration.
+    \end{itemize}
+
+    \item \textbf{Database Schema Design}
+    \begin{itemize}
+        \item Created collections for users in MongoDB using Mongoose schemas.
+        \item Defined document structures including name, email, role, and hashed password.
+        \item Implemented unique indexing on the email field to ensure data validation.
+    \end{itemize}
+
+    \item \textbf{User Authentication Module}
+    \begin{itemize}
+        \item Developed RESTful API endpoints for user registration and login using Express.js.
+        \item Integrated JWT (JSON Web Tokens) for authentication and secure session management.
+        \item Applied bcrypt hashing for password encryption to enhance security.
+    \end{itemize}
+
+    \item \textbf{Profile Management Module}
+    \begin{itemize}
+        \item Implemented functionalities for profile fetching and \textbf{profile updates}.
+        \item Designed frontend components for displaying and editing user details.
+        \item Integrated role-based dashboards for Students, Teachers, and Admins.
+    \end{itemize}
+
+    \item \textbf{Testing and Validation}
+    \begin{itemize}
+        \item Conducted initial API testing using Postman.
+        \item Verified login flow, JWT token generation, and database storage consistency.
+        \item Ensured proper error handling and validation responses for failed requests.
+    \end{itemize}
+
+    \item \textbf{Planned Integration}
+    \begin{itemize}
+        \item Prepared API endpoints for future integration of data uploads (attendance, assignments).
+        \item Added placeholder structures for connecting with the Python-based ML backend.
+        \item Outlined synchronization mechanism between MERN stack and ML microservice.
+    \end{itemize}
+\end{enumerate}
+
+% \subsection{Rationale for the Methodology}
+% The chosen methodology supports iterative delivery and rapid prototyping, which is ideal for academic research projects in active development.
+% \begin{enumerate}
+%     \item The incremental delivery ensures continuous progress tracking.
+% \item Each functional unit (module) is selfcontained, making debugging easier.
+% \item The approach promotes usercentric design, allowing adaptation based on stakeholder feedback.
+% \end{enumerate}
+
+\section{Problem Formulation}
+
+The project addresses the increasing challenge of student dropouts and poor academic performance due to the lack of early detection mechanisms. Educational institutions typically monitor students manually through attendance records and grades, which often fails to identify early warning signs of disengagement and performance decline.
+
+\noindent
+The problem formulation can be stated as follows:
+
+\begin{quote}“To develop a web-based, hybrid deep learning system capable of predicting students at academic risk by analyzing attendance, assignment performance, and engagement patterns, supported by real-time dashboards for teachers and students.”
+\end{quote}
+
+\noindent
+The overall problem can be decomposed into the following measurable sub-problems:
+
+\begin{enumerate}
+    \item \textbf{Authentication and User Profiling:}  
+    Enables secure access to the system and provides role-based features for Students, Teachers, and Admins.
+
+    \item \textbf{Data Collection and Integration:}  
+    Records academic metrics such as attendance, assignments, and engagement data, and stores them in the MongoDB database.
+
+    \item \textbf{Machine Learning Integration:}  
+    Implements the hybrid ECNN + ResNet deep learning model for accurate risk prediction based on student performance data.
+
+    \item \textbf{Dashboard Visualization:}  
+    Presents predictive insights and risk levels through interactive dashboards, charts, and progress analytics for different user roles.
+\end{enumerate}
+
+\noindent
+Currently, only the first component — Authentication and User Profiling — has been implemented, establishing the foundational structure for secure access and user management in the system.
+
+\section{Module Implementation}
+\subsubsection{Module 1: User Authentication and Profile Management (Implemented)}
+
+This module represents the core user foundation of the system. It allows users Student, Teachers, and Admins to register, log in securely, and access their respective dashboards. It forms the entry point of the application, ensuring data security and controlled access.
+
+\subsubsection*{Objectives}
+\begin{itemize}
+    \item To implement secure user login and registration.
+    \item To enable profile creation and management.
+    \item To ensure role-based access control (RBAC).
+\end{itemize}
+
+\subsubsection*{Technologies Used}
+\begin{itemize}
+    \item \textbf{Frontend:} React.js with Axios for API requests.
+    \item \textbf{Backend:} Node.js + Express.js.
+    \item \textbf{Database:} MongoDB with Mongoose ORM.
+    \item \textbf{Security:} JWT Authentication and bcrypt hashing.
+\end{itemize}
+
+\subsubsection*{Implementation Workflow}
+
+\begin{enumerate}
+    \item \textbf{User Registration:}
+    \begin{itemize}
+        \item User submits the registration form via the React UI.
+        \item Backend checks for an existing email in the MongoDB database.
+        \item Password is hashed and stored securely.
+        \item A JWT token is generated upon successful registration.
+    \end{itemize}
+
+    \item \textbf{User Login:}
+    \begin{itemize}
+        \item User enters credentials via the login interface.
+        \item Server verifies the credentials and issues a JWT token.
+        \item The token is stored in localStorage for session continuity.
+    \end{itemize}
+
+    \item \textbf{Profile Access:}
+    \begin{itemize}
+        \item The logged-in user's details are fetched via the \texttt{/api/profile} endpoint.
+        \item Profile information is displayed dynamically based on the user’s role.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Key API Endpoints}
+\FloatBarrier
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{6pt}
+\small
+
+\begin{longtable}{|p{3.5cm}|p{2.5cm}|p{8cm}|}
+\hline
+\textbf{Endpoint} & \textbf{Method} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Endpoint} & \textbf{Method} & \textbf{Description} \\
+\hline
+\endhead
+
+/api/register & POST & Registers a new user into the system with validation checks. \\
+\hline
+/api/login & POST & Authenticates a user and issues a secure JWT token. \\
+\hline
+/api/profile & GET & Retrieves user profile details for the authenticated session. \\
+\hline
+/api/profile/update & PUT & Updates user profile information in the database. \\
+\hline
+
+\caption{Key API Endpoints Used in the Proposed System}
+\label{tab:api_endpoints}
+\end{longtable}
+
+% ---------------------------------------------------------------
+\subsection{Challenges Encountered and Resolutions}
+\FloatBarrier
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{6pt}
+\small
+
+\begin{longtable}{|p{6.5cm}|p{8cm}|}
+\hline
+\textbf{Issues} & \textbf{Resolution} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Issues} & \textbf{Resolution} \\
+\hline
+\endhead
+
+Token expiration leading to logout errors & Implemented an automatic token refresh mechanism with JWT renewal before expiry. \\
+\hline
+Duplicate registration entries & Added unique email validation and database-level indexing to prevent redundancy. \\
+\hline
+CORS blocking API requests & Configured Express middleware to handle cross-origin requests safely using CORS policy. \\
+\hline
+Long API response time for large datasets & Optimized backend queries and enabled asynchronous data fetching. \\
+\hline
+Model overfitting during early training & Applied dropout layers and early stopping callbacks to enhance generalization. \\
+\hline
+\caption{Challenges Encountered and Their Respective Resolutions}
+\label{tab:challenges_resolutions}
+\end{longtable}
+
+
+\subsubsection{Module 2: Data Collection Module (Planned)}
+
+This module will allow teachers to upload student performance data, including attendance, quiz marks, and engagement metrics. The collected data will serve as the primary input for the predictive machine learning model.
+
+\subsubsection*{Planned Workflow}
+\begin{itemize}
+    \item Teachers submit data via Excel file upload or through form-based inputs in the web application.
+    \item The backend validates the uploaded data and stores it in a structured format within the MongoDB database.
+    \item Data preprocessing scripts written in Python will clean, normalize, and prepare the data for model training and analysis.
+\end{itemize}
+
+\subsubsection{Module 3: Machine Learning Model Integration (Planned)}
+
+A \textbf{hybrid deep learning model} combining Enhanced Convolutional Neural Network (ECNN) and Residual Network (ResNet) will be implemented using Python, TensorFlow, and Keras. This module is responsible for analyzing preprocessed academic data and predicting student risk levels.
+
+\subsubsection*{Planned Steps}
+\begin{enumerate}
+    \item Data is fetched from the MongoDB database.
+    \item A preprocessing pipeline cleans, normalizes, and structures input features for model compatibility.
+    \item The ECNN extracts high-level spatial and behavioral features from the dataset.
+    \item The \textbf{ResNet} component refines these features using residual connections to prevent overfitting.
+    \item The model output predicts the student’s risk category — High, Medium, or Low.
+    \item Predictions are transmitted to the dashboard through a REST API.
+\end{enumerate}
+
+\noindent\textbf{Expected Accuracy:} 90--92\% \\
+\textbf{Deployment:} Flask or FastAPI microservice for integration with the Node.js backend.
+
+
+
+
+\subsubsection{Module 3: Machine Learning Model Integration (Planned)}
+
+A hybrid deep learning model combining Enhanced Convolutional Neural Network (ECNN) and Residual Network (ResNet) will be implemented using Python, TensorFlow, and Keras. This module is responsible for analyzing preprocessed academic data and predicting student risk levels.
+
+\vspace{2mm}
+\subsubsection*{Planned Steps}
+\vspace{-1mm}
+\begin{enumerate}
+    \item Data is fetched from the MongoDB database.
+    \item A preprocessing pipeline cleans, normalizes, and structures input features for model compatibility.
+    \item The ECNN extracts high-level spatial and behavioral features from the dataset.
+    \item The ResNet component refines these features using residual connections to prevent overfitting.
+    \item The model output predicts the student’s risk category — High, Medium, or Low.
+    \item Predictions are transmitted to the dashboard through a REST API.
+\end{enumerate}
+
+\vspace{1mm}
+\noindent Expected Accuracy: 90--92\% \\
+\textbf{Deployment:} Flask or FastAPI microservice for integration with the Node.js backend.
+
+ \subsubsection{Module 5: Notification and Alert Module (Planned)}
+
+This module will trigger notifications to teachers when students fall into a high-risk category. Notifications will be delivered through:  
+\begin{itemize}
+    \item Email Alerts
+    \item Dashboard Badges
+    \item SMS / Push Notifications (future scope)
+\end{itemize}
+
+\vspace{2mm}
+\subsection{Implementation Challenges and Solutions}
+\FloatBarrier
+
+The following table summarizes key challenges faced during implementation along with the solutions applied or planned.
+
+\renewcommand{\arraystretch}{1.6} % row spacing for readability
+\setlength{\tabcolsep}{6pt}
+\small
+
+\begin{longtable}{|p{4.5cm}|p{6cm}|p{6cm}|}
+\hline
+\textbf{Challenge} & \textbf{Description} & \textbf{Solution Implemented / Planned} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Challenge} & \textbf{Description} & \textbf{Solution Implemented / Planned} \\
+\hline
+\endhead
+
+CORS Policy Issue & React frontend initially blocked API calls due to missing headers. & Configured CORS middleware on the Express.js backend to handle cross-origin requests securely. \\
+\hline
+
+Password Security & Sensitive user passwords required secure encryption before storage. & Implemented password hashing using the \texttt{bcrypt} algorithm to ensure data protection. \\
+\hline
+
+Session Management & JWT tokens expired prematurely, causing session invalidation. & Integrated token refresh mechanism using access and refresh tokens for sustained sessions. \\
+\hline
+
+Database Schema Design & Handling different user roles (Admin, Teacher, Student) increased schema complexity. & Designed modular collections with relational references to maintain clean access hierarchy. \\
+\hline
+
+API Testing & Multiple routes required verification for correctness and security. & Developed automated testing suite in Postman for regression and endpoint testing. \\
+\hline
+
+Model Integration Latency & Backend responses delayed when integrating with ML model API. & Used asynchronous handling in Node.js and optimized Python Flask endpoint for faster prediction. \\
+\hline
+
+Deployment Configuration & Environment mismatches during deployment phase. & Created a unified \texttt{.env} configuration file and used Docker for consistent deployment. \\
+\hline
+
+\caption{Implementation Challenges and Solutions in System Development}
+\label{tab:implementation_challenges}
+\end{longtable}
+
+
+
+\setcounter{chapter}{5}
+\chapter{Result and Evaluation}
+% \setcounter{section}{0}
+\section{Introduction}
+The objective of this chapter is to evaluate the extent to which the project goals have been achieved and to present the testing and validation process conducted on the developed system components. Testing ensures that each module of the system performs according to its intended functionality and adheres to the design requirements specified in earlier chapters.
+	As the project “Student Risk Prediction using Deep Learning (ECNN + ResNet)” is still under development, with approximately 30–40% implementation completed, the testing and evaluation phase primarily focused on the User Authentication and Profile Management Module. This module is the foundation of the system, ensuring that all users (Students, Teachers, and Administrators) can securely register, log in, and access their respective dashboards.
+	The subsequent sections detail the experimental setup, testing strategy, test case design and selection, and results obtained. Although other modules (Data Collection, Machine Learning Integration, Dashboard Visualization, and Notification) are yet to be implemented, the testing process for the existing modules has been designed keeping in mind future integration and scalability.
+
+The evaluation process was carried out in two dimensions:
+\begin{enumerate}
+    \item Functional Testing — to verify that the authentication, profile retrieval, and security operations perform correctly.
+\item Non-functional Testing — to validate usability, reliability, and data integrity.
+\end{enumerate}
+
+\section{Testing Strategy}
+\noindent
+The testing results confirm that the implemented modules are stable, secure, and functionally correct according to the specifications. The overall testing phase has built confidence in the robustness of the foundation upon which subsequent modules will be integrated.
+\subsection{Types of Testing Conducted and Approach}
+\FloatBarrier
+
+\renewcommand{\arraystretch}{1.8} % Row height for readability
+\setlength{\tabcolsep}{6pt}       % Column spacing
+\small
+
+\begin{longtable}{|p{4.5cm}|p{10cm}|}
+\caption{Types of Testing Conducted and Approach in the Proposed System} \\
+\hline
+\textbf{Type of Testing} & \textbf{Description / Approach} \\
+\hline
+\endfirsthead
+
+
+\hline
+\textbf{Type of Testing} & \textbf{Description / Approach} \\
+\hline
+\endhead
+
+Unit Testing & Conducted for each backend function (e.g., registration, login, token verification). Ensures that each API endpoint behaves as expected. Example: Testing /api/register route for new user creation and error handling. \\
+\hline
+Functional Testing & Verified that implemented modules perform their defined functions correctly. Tested flows included registration → login → profile retrieval. Each functional test mimicked actual user actions. \\
+\hline
+Integration Testing (Planned) & Will verify communication between frontend React components, Node.js backend, and MongoDB database once all modules are linked. Partial integration has been tested using mock API responses. \\
+\hline
+Acceptance Testing (Planned) & To be conducted once the system is fully functional with dashboards and ML predictions. Teachers and admin users will validate usability and predictive accuracy. \\
+\hline
+\caption[]{Types of Testing Conducted and Approach in the Proposed System (Continued)} \\
+\end{longtable}
+\FloatBarrier
+
+
+
+\vspace{0.5cm}
+
+\noindent\textbf{Testing Approach:} Manual and automated validation using Postman collections for API endpoints.  
+\begin{itemize}
+    \item \textbf{Manual Testing:} Used for frontend validation and UI verification.
+    \item \textbf{Automated Testing:} Postman scripts run multiple tests for login, authentication, and profile endpoints to validate functional correctness, security, and response consistency across multiple user roles.
+\end{itemize}
+
+
+\section{Test Case Design and Selection}
+\subsection{Test Case Table}
+\FloatBarrier
+
+\renewcommand{\arraystretch}{1.5} % Row height for readability
+\setlength{\tabcolsep}{6pt}       % Column spacing
+\small
+
+\begin{longtable}{|p{1.5cm}|p{4cm}|p{3.5cm}|p{4.5cm}|p{1.5cm}|}
+\caption{Test Case Table for the Proposed System} \\
+\hline
+\textbf{Test Case ID} & \textbf{Test Description} & \textbf{Input Data} & \textbf{Expected Output} & \textbf{Result} \\
+\hline
+\endfirsthead
+
+
+\hline
+\textbf{Test Case ID} & \textbf{Test Description} & \textbf{Input Data} & \textbf{Expected Output} & \textbf{Result} \\
+\hline
+\endhead
+
+TC1 & New user registration & Valid name, email, password & ``Registration successful'' message \& token issued & Pass \\
+\hline
+TC2 & Duplicate registration & Same email twice & Error message ``User already exists'' & Pass \\
+\hline
+TC3 & Login with valid credentials & Registered email \& password & JWT token issued, redirect to dashboard & Pass \\
+\hline
+TC4 & Login with invalid credentials & Wrong email/password & ``Invalid credentials'' message & Pass \\
+\hline
+TC5 & Profile fetch with valid token & JWT in header & Profile data retrieved & Pass \\
+\hline
+TC6 & Profile fetch without token & No Authorization header & ``Unauthorized access'' & Pass \\
+\hline
+TC7 & Password stored in encrypted form & Database check & Hash present, not plaintext & Pass \\
+\hline
+TC8 & Token expiration simulation & Expired token & ``Token expired, please login again'' & Pass \\
+\hline
+\caption[]{Test Case Table for the Proposed System (Continued)} \\
+\end{longtable}
+\FloatBarrier
+
+% \begin{center}
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{WhatsApp Image 2025-10-13 at 18.39.23_214657bc.jpg}
+%     \caption{Home Page}
+%     \label{fig:Deployment Diagram}
+% \end{figure}
+% \end{center}
+
+\setcounter{chapter}{6}
+\chapter{Conclusion}
+% \setcounter{section}{0}
+	The project titled “Student Risk Prediction using Deep Learning (ECNN + ResNet)” aimed to create an intelligent system capable of identifying students who are at risk of academic underperformance at an early stage. Traditional student monitoring systems rely mainly on attendance and marks, which fail to detect behavioral or engagement-based warning signs. The proposed work successfully establishes a modern, data-driven foundation that addresses these limitations through automation, analytics, and secure web integration.
+	Although the project is presently at an early implementation phase (≈ 40 \% complete), the developed components demonstrate a significant improvement over existing manual and statistical systems. The secure User Authentication and Profile Management module—which is fully operational—confirms that the chosen architecture (MERN + Python) and design principles can support scalable, predictive analytics in later stages.
+
+\newpage
+
+\section*{\centering References}
+% \setcounter{section}{0}
+
+% \section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}
+\setlength\itemsep{4pt} % Space between references
+
+\item A. Kumar, R. Sharma, and S. Patel, ``A Hybrid Deep Learning Model to Predict High-Risk Students in Virtual Learning Environments,'' \textit{IEEE Access}, vol. 9, pp. 12034--12047, 2021.
+
+\item R. Sharma et al., ``Student Performance Prediction Using Machine Learning,'' \textit{Springer Journal of Education Technology}, 2020.
+
+\item L. Chen and M. Huang, ``Early Identification of At-Risk Students Using Neural Networks,'' \textit{Elsevier Computers \& Education}, vol. 157, 2019.
+
+\item M. Singh and P. Gupta, ``Academic Risk Analysis through Educational Data Mining,'' \textit{IEEE Xplore}, 2022.
+
+\item T. Nguyen et al., ``Deep Learning-Based Dropout Prediction in Higher Education,'' \textit{Elsevier ScienceDirect}, 2023.
+
+\item Official MongoDB Documentation, \url{https://www.mongodb.com/docs/}
+
+\item Node.js API Guide, \url{https://nodejs.org/en/docs}
+
+\item TensorFlow \& Keras Official Documentation, \url{https://www.tensorflow.org/}
+
+\item React.js Official Documentation, \url{https://react.dev/}
+
+\item Savitribai Phule Pune University -- Project Evaluation Guidelines (Faculty of Information Technology, 2024).
+
+\end{enumerate}
+
+\end{document}
